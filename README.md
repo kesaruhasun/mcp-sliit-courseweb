@@ -18,7 +18,7 @@
   <a href="#-quick-video-showcase"><b>Watch Video</b></a> •
   <a href="#-1-prompt-agent-self-installation"><b>1-Prompt Install</b></a> •
   <a href="#-login-methods"><b>Login & MFA</b></a> •
-  <a href="#-tool-reference"><b>Tools (9)</b></a> •
+  <a href="#-tool-reference"><b>Tools (11)</b></a> •
   <a href="#-student-superpowers"><b>Superpowers</b></a> •
   <a href="https://sliitcoursewebmcp.kesaru.me"><b>Live Website</b></a>
 </p>
@@ -64,6 +64,8 @@ SLIIT Courseweb is the central hub for lecture materials, lab sheets, and assign
 * ⏰ **Missed Deadlines**: Assignment cutoffs are scattered across individual course tabs.
 
 **The Solution:** An open-source **Model Context Protocol (MCP)** server that allows your AI agent (Claude Code, Cursor, Antigravity, Windsurf) to query Courseweb directly. Your agent acts as your personal academic assistant.
+
+* **v1.2.0 Architecture:** Directly integrates with Moodle 4.x JSON-RPC web services (`core_courseformat_get_state` and `core_course_get_enrolled_courses_by_timeline_classification`), ensuring full support for modern dynamic layouts (`format_tiles`, `format_grid`, `format_topics`, `format_weeks`), starred course discovery, and recursive `mod_folder` extraction.
 
 ---
 
@@ -233,20 +235,21 @@ Ideal for headless Linux servers, GitHub Codespaces, or remote VMs where opening
 
 ## 🛠️ Complete MCP Tool Reference
 
-This server provides **9 specialized tools** exposed via the Model Context Protocol:
+This server provides **11 specialized tools** exposed via the Model Context Protocol:
 
 | Tool | Purpose | Key Parameters | Example Prompt |
 | :--- | :--- | :--- | :--- |
-| `list_modules` | Lists all enrolled modules, codes, and Moodle course IDs | *None* | *"What modules am I registered for this semester?"* |
+| `list_modules` | Lists enrolled modules, codes, and Moodle IDs with timeline and starred filtering | `filter` *(optional: all, starred, inprogress, past)* | *"List all my starred modules."* |
 | `get_deadlines` | Scrapes upcoming assignment submission deadlines and calendar events | *None* | *"What assignments are due in the next 7 days?"* |
-| `get_announcements` | Fetches course notices, exam schedules, and lecturer broadcasts | `courseId` *(optional)* | *"Did the Distributed Systems lecturer post any exam notices?"* |
-| `check_module_updates` | Detects newly posted files or modified sections in a course | `courseId` | *"Check if any new tutorial answers were uploaded to Software Architecture."* |
-| `sync_module` | Delta-downloads all slides, lab sheets, and materials (MD5 hashed) | `courseId`, `outputDir` | *"Download all slides from Computer Networks to ./slides/networks."* |
-| `download_file` | Downloads a specific file or syllabus document directly | `url`, `outputPath` | *"Download the lecture 4 PDF from this URL."* |
-| `check_assignment_status` | Inspects submission status, grading grade, and marker comments | `assignmentId` | *"Did my SE4020 assignment 1 get graded yet?"* |
-| `scrape_page` | Scrapes any Courseweb URL into clean, LLM-ready markdown | `url` | *"Scrape the main page for module 14202 and summarize the syllabus."* |
+| `get_announcements` | Fetches site-wide announcements, exam schedules, and broadcasts | *None* | *"Did the examination division post any notices?"* |
+| `check_module_updates` | Inspects topics and activities via Moodle JSON-RPC, supporting dynamic `format_tiles` and `format_grid` layouts with video/meeting link extraction | `courseId` | *"Check if any new tutorial answers were uploaded to Software Architecture."* |
+| `sync_module` | Delta-downloads all slides, lab sheets, and materials (MD5 hashed) with optional section subfolders | `courseId`, `outputDir` *(optional)*, `organizeBySection` *(optional: default false)* | *"Download all slides from Computer Networks to ./slides/networks."* |
+| `get_folder_contents` | Inspects Moodle folder activities (`mod_folder`) and extracts all contained file URLs | `url` | *"List all files inside this Moodle folder."* |
+| `download_file` | Downloads a specific file or syllabus document directly with WAF retry | `url`, `outputDir` *(optional)*, `customFilename` *(optional)* | *"Download the lecture 4 PDF from this URL."* |
+| `check_assignment_status` | Inspects submission status, grading grade, and marker comments | `url` | *"Did my SE4020 assignment 1 get graded yet?"* |
+| `scrape_page` | Scrapes any Courseweb URL into clean, LLM-ready markdown | `url` | *"Scrape the main page for module 9220 and summarize the syllabus."* |
 | `interactive_login` | Launches Playwright browser for Microsoft SSO & MFA approval | *None* | *"Run interactive login."* |
-| `set_session_cookie` | Manually injects `MoodleSession` cookie for headless environments | `cookie` | *"Set Moodle session cookie to 9a8b7c6d5e4f..."* |
+| `set_session_cookie` | Manually injects `MoodleSession` cookie for headless environments | `value` | *"Set Moodle session cookie to t8egaudc5h2b..."* |
 
 ---
 
