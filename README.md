@@ -324,9 +324,9 @@ Check out the interactive web portal at **[https://sliitcoursewebmcp.kesaru.me](
 
 ## 👨‍💻 Author & Contributions
 
-Built with ❤️ by **[Kesaru Hasun](https://kesaru.me)**.
+Built with ❤️ by **[Kesaru Hasun](https://www.kesaru.me)**.
 
-* 🌐 Portfolio & Blog: [kesaru.me](https://kesaru.me)
+* 🌐 Portfolio & Blog: [kesaru.me](https://www.kesaru.me)
 * 🐙 GitHub: [@kesaruhasun](https://github.com/kesaruhasun)
 * 💬 Questions or bug reports? Open an [Issue](https://github.com/kesaruhasun/mcp-sliit-courseweb/issues) or submit a Pull Request!
 
